@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鹈鹕骑自行车｜真正的关节踩踏动画</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#e4f3f2;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .stage{width:min(1100px,98vw);aspect-ratio:16/9;overflow:hidden;border-radius:20px;background:#bce8f2;box-shadow:0 18px 55px #234b5930}
+  svg{width:100%;height:100%;display:block}
+  .wheel{transform-box:fill-box;transform-origin:center;animation:spin 1.5s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .cloud{animation:drift 28s linear infinite}
+  @keyframes drift{to{transform:translateX(-260px)}}
+  .roadmarks{animation:road .9s linear infinite}
+  @keyframes road{to{transform:translateX(-110px)}}
+  .rider{transform-box:fill-box;transform-origin:center bottom;animation:bob .75s ease-in-out infinite alternate}
+  @keyframes bob{to{transform:translateY(-2px)}}
+  .label{font-size:14px;letter-spacing:3px;font-weight:700;fill:#456b70}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg viewBox="0 0 960 540" role="img" aria-label="一只鹈鹕面朝右骑自行车，双腿以弯曲膝关节交替踩踏，踏板和车轮持续旋转">
+<defs>
+  <linearGradient id="feather" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce9e7"/></linearGradient>
+  <linearGradient id="beak" x2="0" y2="1"><stop stop-color="#ffc45e"/><stop offset="1" stop-color="#ed8736"/></linearGradient>
+  <linearGradient id="frame" x2="0" y2="1"><stop stop-color="#4bc3d6"/><stop offset="1" stop-color="#1487a5"/></linearGradient>
+</defs>
+<!-- sky -->
+<rect width="960" height="540" fill="#bce8f2"/>
+<g class="cloud" fill="#fff" opacity=".86">
+  <g transform="translate(100 94)"><circle r="21"/><circle cx="27" cy="-9" r="28"/><circle cx="54" cy="1" r="19"/><rect y="0" width="54" height="20"/></g>
+  <g transform="translate(520 68)"><circle r="19"/><circle cx="25" cy="-8" r="26"/><circle cx="51" cy="2" r="18"/><rect width="52" height="18"/></g>
+  <g transform="translate(920 115)"><circle r="20"/><circle cx="27" cy="-8" r="27"/><circle cx="54" cy="2" r="19"/><rect width="55" height="18"/></g>
+</g>
+<path d="M0 380Q170 335 330 380T650 375T960 380V540H0Z" fill="#a9d58c"/>
+<rect y="445" width="960" height="95" fill="#697e82"/>
+<path d="M0 445H960" stroke="#fff4d4" stroke-width="5"/>
+<g class="roadmarks" stroke="#fff0c2" stroke-width="6" stroke-linecap="round">
+  <path d="M-20 495h70m55 0h70m55 0h70m55 0h70m55 0h70m55 0h70m55 0h70m55 0h70m55 0h70"/>
+</g>
+
+<!-- wheels -->
+<g fill="none" stroke="#263f4b" stroke-width="8">
+  <g class="wheel"><circle cx="300" cy="390" r="72"/><path d="M300 318V462M228 390H372M249 339L351 441M351 339L249 441" stroke="#b5c9c9" stroke-width="2.5"/><circle cx="300" cy="390" r="5" fill="#263f4b"/></g>
+  <g class="wheel"><circle cx="650" cy="390" r="72"/><path d="M650 318V462M578 390H722M599 339L701 441M701 339L599 441" stroke="#b5c9c9" stroke-width="2.5"/><circle cx="650" cy="390" r="5" fill="#263f4b"/></g>
+</g>
+
+<!-- bicycle frame -->
+<g fill="none" stroke="url(#frame)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M300 390L410 300L455 390L300 390L455 390L520 285L650 390L455 390"/>
+  <path d="M410 300L520 285"/>
+</g>
+<path d="M410 300L397 275M378 275Q399 267 420 275" fill="none" stroke="#263f4b" stroke-width="8" stroke-linecap="round"/>
+<path d="M520 285L535 254M518 254H562" fill="none" stroke="#263f4b" stroke-width="8" stroke-linecap="round"/>
+<circle cx="455" cy="390" r="17" fill="#d9edf0" stroke="#263f4b" stroke-width="5"/>
+<circle cx="455" cy="390" r="5" fill="#263f4b"/>
+
+<!-- far leg drawn behind body -->
+<g id="farLeg">
+  <path id="farUpper" fill="none" stroke="#d88c3e" stroke-width="14" stroke-linecap="round"/>
+  <path id="farLower" fill="none" stroke="#d88c3e" stroke-width="12" stroke-linecap="round"/>
+  <circle id="farKnee" r="7" fill="#eaa04c" stroke="#c97b32" stroke-width="2"/>
+  <path id="farFoot" fill="#e9a04b" stroke="#c97b32" stroke-width="2"/>
+</g>
+
+<!-- pelican -->
+<g class="rider">
+  <path d="M390 210Q355 194 338 218Q365 232 400 229" fill="#e1ece9" stroke="#a8bfbb" stroke-width="3"/>
+  <ellipse cx="450" cy="220" rx="76" ry="88" fill="url(#feather)" stroke="#a8bfbb" stroke-width="3"/>
+  <path d="M411 206Q451 170 493 207Q480 248 435 252Q412 238 411 206Z" fill="#edf4f1" stroke="#bdcfca" stroke-width="3"/>
+  <path d="M428 211q22 15 48 7m-47 8q20 14 40 11" fill="none" stroke="#c4d6d1" stroke-width="3"/>
+  <path d="M488 211Q496 159 527 139L555 169Q538 192 520 235" fill="url(#feather)" stroke="#a8bfbb" stroke-width="3"/>
+  <circle cx="548" cy="135" r="39" fill="url(#feather)" stroke="#a8bfbb" stroke-width="3"/>
+  <path d="M526 103q-13-22-3-31q14 10 17 29m7-2q3-22 19-25q5 16-6 29" fill="#f8fbf7" stroke="#b5c9c4" stroke-width="2"/>
+  <path d="M579 140Q631 130 679 153Q687 160 675 169Q626 181 578 158Z" fill="url(#beak)" stroke="#d77e32" stroke-width="3"/>
+  <path d="M579 157Q625 174 673 166Q661 207 623 211Q592 205 581 178Z" fill="#f5a34c" stroke="#d77e32" stroke-width="3"/>
+  <path d="M590 171q36 14 72 2" fill="none" stroke="#df8037" stroke-width="3"/>
+  <circle cx="557" cy="129" r="5.5" fill="#263f4b"/><circle cx="559" cy="127" r="1.7" fill="#fff"/>
+  <path d="M511 184q21 11 39-4l8 14q-22 19-43 7Z" fill="#e97567"/>
+  <path d="M524 198q-12 22-6 42q17-10 21-36" fill="#e97567"/>
+  <path d="M489 211Q515 231 536 255" fill="none" stroke="#dce9e7" stroke-width="16" stroke-linecap="round"/>
+</g>
+
+<!-- near leg, in front of bicycle crank -->
+<g id="nearLeg">
+  <path id="nearUpper" fill="none" stroke="#efa64d" stroke-width="16" stroke-linecap="round"/>
+  <path id="nearLower" fill="none" stroke="#efa64d" stroke-width="13" stroke-linecap="round"/>
+  <circle id="nearKnee" r="8" fill="#f4b15c" stroke="#d78337" stroke-width="2"/>
+  <path id="nearFoot" fill="#f2ad55" stroke="#d78337" stroke-width="2"/>
+</g>
+
+<!-- crank and two permanently visible pedal platforms -->
+<g id="crank">
+  <path id="crankArmA" d="" stroke="#263f4b" stroke-width="7" stroke-linecap="round"/>
+  <path id="crankArmB" d="" stroke="#263f4b" stroke-width="7" stroke-linecap="round"/>
+  <g id="pedalA" transform="translate(0 0)">
+    <rect x="-17" y="-5" width="34" height="10" rx="4" fill="#263f4b" stroke="#dbe8e8" stroke-width="2"/>
+  </g>
+  <g id="pedalB" transform="translate(0 0)">
+    <rect x="-17" y="-5" width="34" height="10" rx="4" fill="#263f4b" stroke="#dbe8e8" stroke-width="2"/>
+  </g>
+</g>
+<text x="480" y="525" text-anchor="middle" class="label">PELICAN ON THE MOVE</text>
+</svg>
+</div>
+
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const C = {x:455, y:390}, R=38;
+  // 固定髋关节；腿骨长度固定。每帧通过两圆交点求膝盖，形成真实的屈伸。
+  const legs = [
+    {hip:{x:438,y:282}, upper:73, lower:76, phase:0,
+     upperEl:document.getElementById('farUpper'), lowerEl:document.getElementById('farLower'),
+     kneeEl:document.getElementById('farKnee'), footEl:document.getElementById('farFoot')},
+    {hip:{x:463,y:282}, upper:73, lower:76, phase:Math.PI,
+     upperEl:document.getElementById('nearUpper'), lowerEl:document.getElementById('nearLower'),
+     kneeEl:document.getElementById('nearKnee'), footEl:document.getElementById('nearFoot')}
+  ];
+  const crank=document.getElementById('crank');
+  const armA=document.getElementById('crankArmA'), armB=document.getElementById('crankArmB');
+  const pedalA=document.getElementById('pedalA'), pedalB=document.getElementById('pedalB');
+
+  function solveIK(H,A,L1,L2) {
+    const dx=A.x-H.x, dy=A.y-H.y;
+    const raw=Math.hypot(dx,dy);
+    const d=Math.max(Math.abs(L1-L2)+0.001, Math.min(raw,L1+L2-0.001));
+    const ux=dx/raw, uy=dy/raw;
+    const along=(L1*L1-L2*L2+d*d)/(2*d);
+    const h=Math.sqrt(Math.max(0,L1*L1-along*along));
+    const bx=H.x+ux*along, by=H.y+uy*along;
+    const px=-uy, py=ux;
+    const p1={x:bx+px*h,y:by+py*h};
+    const p2={x:bx-px*h,y:by-py*h};
+    // 鹈鹕面朝右，选更靠前（x 更大）的膝盖解，保持膝盖朝前弯。
+    return p1.x>=p2.x?p1:p2;
+  }
+  function setLine(el,a,b) {
+    el.setAttribute('d',`M${a.x.toFixed(2)} ${a.y.toFixed(2)} L${b.x.toFixed(2)} ${b.y.toFixed(2)}`);
+  }
+  function setCircle(el,p) {el.setAttribute('cx',p.x);el.setAttribute('cy',p.y);}
+  function setFoot(el,p) {
+    // 脚掌压在踏板上方，脚尖朝右；脚踝位置与曲柄端点完全重合。
+    el.setAttribute('d',`M${p.x-7} ${p.y-3} Q${p.x+1} ${p.y-13} ${p.x+19} ${p.y-8} Q${p.x+24} ${p.y-6} ${p.x+21} ${p.y} L${p.x-5} ${p.y+3}Z`);
+  }
+  function render(ms) {
+    const a=ms/1500*Math.PI*2 - Math.PI/2;
+    const pA={x:C.x+R*Math.cos(a), y:C.y+R*Math.sin(a)};
+    const pB={x:C.x-R*Math.cos(a), y:C.y-R*Math.sin(a)};
+    setLine(armA,C,pA); setLine(armB,C,pB);
+    pedalA.setAttribute('transform',`translate(${pA.x} ${pA.y})`);
+    pedalB.setAttribute('transform',`translate(${pB.x} ${pB.y})`);
+
+    legs.forEach((leg,i)=>{
+      const A=i===0?pA:pB;
+      const K=solveIK(leg.hip,A,leg.upper,leg.lower);
+      setLine(leg.upperEl,leg.hip,K);
+      setLine(leg.lowerEl,K,A);
+      setCircle(leg.kneeEl,K);
+      setFoot(leg.footEl,A);
+    });
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>
